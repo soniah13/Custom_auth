@@ -1,25 +1,14 @@
-<nav class="bg-gray-900 text-white px-6 py-4">
-    <div class="container mx-auto flex justify-between items-center">
-        
-        
-        <ul class="flex space-x-6">
-            {% if user.is_authenticated %}
-                <li><a href="{% url 'profile' %}" class="hover:text-gray-300">{{ user.email }}</a></li>
-                <li>
-                    <form action="{% url 'logout' %}" method="post" class="inline">
-                        {% csrf_token %}
-                        <button type="submit" class="hover:text-gray-300">Logout</button>
-                    </form>
-                </li>
-            {% else %}
-                <li><a href="{% url 'login' %}" class="hover:text-gray-300">Login</a></li>
-                <li><a href="{% url 'register' %}" class="hover:text-gray-300">Register</a></li>
-            {% endif %}
-        </ul>
-    </div>
-</nav>
-
-{% for message in messages %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    {% block title %} My Blog {% endblock %}
+</head>
+<body>
+    {% include "navbar.html" %}
+    {% for message in messages %}
     {% with tags=message.tags|default:'info' %}
         {% if tags == 'error' %}
             <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-md m-4">
@@ -37,4 +26,11 @@
     {% endwith %}
 {% endfor %}
 
-{% block content %}{% endblock %}
+{% block content %}
+   
+   {% endblock  %} 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</body>
+</html>
